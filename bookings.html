@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booked Tickets</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📋 Booked Tickets</h1>
+
+    <table>
+
+        <tr>
+            <th>Name</th>
+            <th>Train</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Date</th>
+            <th>Class</th>
+            <th>Action</th>
+        </tr>
+
+        {% for booking in bookings %}
+
+        <tr>
+            <td>{{ booking.name }}</td>
+            <td>{{ booking.train }}</td>
+            <td>{{ booking.source }}</td>
+            <td>{{ booking.destination }}</td>
+            <td>{{ booking.date }}</td>
+            <td>{{ booking.class_type }}</td>
+
+            <td>
+                <a class="delete-btn"
+                   href="/delete/{{ booking.name }}">
+                    Delete
+                </a>
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>

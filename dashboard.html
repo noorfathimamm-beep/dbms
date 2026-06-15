@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <h1>🚆 Train Reservation Dashboard</h1>
+
+    <div class="dashboard-cards">
+
+        <div class="card">
+            <h2>Total Users</h2>
+            <p>{{ total_users }}</p>
+        </div>
+
+        <div class="card">
+            <h2>Total Bookings</h2>
+            <p>{{ total_bookings }}</p>
+        </div>
+
+        <div class="card">
+            <h2>Total Trains</h2>
+            <p>4</p>
+        </div>
+
+        <div class="card">
+            <h2>Total Revenue</h2>
+            <p>₹{{ revenue }}</p>
+        </div>
+
+    </div>
+
+    <div class="dashboard-links">
+
+        <a href="/">Book Ticket</a>
+
+        <a href="/bookings">View Bookings</a>
+
+        <a href="/logout">Logout</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

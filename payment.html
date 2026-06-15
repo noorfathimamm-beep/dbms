@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Page</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>💳 Payment Summary</h1>
+
+    <div class="summary-box">
+
+        <h2>Booking Summary</h2>
+
+        <p><strong>Passenger:</strong> {{ booking.name }}</p>
+
+        <p><strong>Train:</strong> {{ booking.train }}</p>
+
+        <p><strong>From:</strong> {{ booking.source }}</p>
+
+        <p><strong>To:</strong> {{ booking.destination }}</p>
+
+        <p><strong>Date:</strong> {{ booking.date }}</p>
+
+        <p><strong>Class:</strong> {{ booking.class_type }}</p>
+
+    </div>
+
+    <div class="summary-box">
+
+        <h2>Amount Breakdown</h2>
+
+        <p>Ticket Fare : ₹500</p>
+
+        <p>Reservation Charges : ₹50</p>
+
+        <p>GST : ₹25</p>
+
+        <hr>
+
+        <h3>Total Amount : ₹575</h3>
+
+    </div>
+
+    <div class="summary-box">
+
+        <h2>Select Payment Method</h2>
+
+        <form action="/payment_success" method="POST">
+
+            <div class="payment-option">
+                <input type="radio"
+                       name="payment"
+                       value="UPI"
+                       required>
+                UPI
+            </div>
+
+            <div class="payment-option">
+                <input type="radio"
+                       name="payment"
+                       value="Credit Card">
+                Credit Card
+            </div>
+
+            <div class="payment-option">
+                <input type="radio"
+                       name="payment"
+                       value="Debit Card">
+                Debit Card
+            </div>
+
+            <div class="payment-option">
+                <input type="radio"
+                       name="payment"
+                       value="Net Banking">
+                Net Banking
+            </div>
+
+            <button type="submit">
+                Pay Now
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
